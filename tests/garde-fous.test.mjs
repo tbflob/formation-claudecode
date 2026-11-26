@@ -89,6 +89,20 @@ const CAS = [
   ['npm publish', bash('npm publish --access public'), 'ask', 'publication-paquet'],
   ['npm run build', bash('npm run build'), null],
 
+  // Installation globale
+  ['npm install -g', bash('npm install -g typescript'), 'ask', 'installation-globale'],
+  ['npm i --global', bash('npm i --global eslint'), 'ask', 'installation-globale'],
+  ['npm install --location=global', bash('npm install --location=global eslint'), 'ask', 'installation-globale'],
+  ['cmd.exe /c npm install -g', bash('cmd.exe /c "npm install -g eslint"'), 'ask', 'installation-globale'],
+  ['cmd /c npm.cmd i -g', bash('cmd /c npm.cmd i -g eslint'), 'ask', 'installation-globale'],
+  ['$env:ComSpec /c npm install -g', powershell('& $env:ComSpec /c "npm install -g eslint"'), 'ask', 'installation-globale'],
+  ['powershell -Command npm install -g', powershell('powershell -Command "npm install -g eslint"'), 'ask', 'installation-globale'],
+  ['npm install -g après un &&', bash('npm ci && cmd /c npm install -g eslint'), 'ask', 'installation-globale'],
+  ['npm install locale', bash('npm install eslint --save-dev'), null],
+  ['npx', bash('npx eslint .'), null],
+  ['npm list -g', bash('npm list -g --depth=0'), null],
+  ['npm uninstall -g (hors règle)', bash('npm uninstall -g eslint'), null],
+
   // Secrets
   ['Read .env', evenement('Read', { file_path: 'C:\\projet\\.env' }), 'deny', 'secrets-lecture'],
   ['Read .env avec offset', evenement('Read', { file_path: '/repo/.env', offset: 1, limit: 20 }), 'deny', 'secrets-lecture'],

@@ -2,6 +2,12 @@
 
 Toutes les évolutions notables de ce plugin. Format : [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/), versions : [SemVer](https://semver.org/lang/fr/).
 
+## [1.1.0] - 2026-11-26
+
+### Ajouté
+
+- Règle installation-globale : demande confirmation avant npm install -g (ou npm i --global, --location=global), y compris lancé par cmd /c, $env:ComSpec /c ou powershell -Command.
+
 ## [1.0.1] - 2026-10-07
 
 ### Corrigé

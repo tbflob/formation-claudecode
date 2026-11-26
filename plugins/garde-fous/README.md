@@ -28,6 +28,7 @@ claude plugin install garde-fous@formation-claudecode
 | `variables-environnement` | confirmation | `printenv`, `env`, `Get-ChildItem env:` |
 | `elevation-privileges` | confirmation | `sudo`, `doas`, `runas`, `-Verb RunAs` |
 | `publication-paquet` | confirmation | `npm publish`, `docker push`, `twine upload`, `cargo publish`… |
+| `installation-globale` | confirmation | `npm install -g`, `npm i --global`, `--location=global`, y compris lancé par `cmd /c`, `$env:ComSpec /c` ou `powershell -Command` |
 | `secrets-lecture` | refus | lecture de `.env*` (sauf `.env.example`, `.sample`, `.template`, `.dist`), clés SSH privées, `*.pem`, `*.key`, `.npmrc`, `.aws/credentials`, `.kube/config`… par l’outil `Read`, une recherche `Grep` ou une commande (`cat`, `Get-Content`, `python -c …`, `cp`, `< .env`) |
 | `secrets-ecriture` | confirmation | modification de ces mêmes fichiers (`Write`, `Edit`, redirection, `rm`…) |
 | `secret-en-clair` | refus | appel d’outil contenant un jeton reconnaissable : GitHub (`ghp_`, `github_pat_`), AWS (`AKIA…`), clé privée PEM, Slack, Google, Stripe, OpenAI/Anthropic |

@@ -97,6 +97,22 @@ function git(sousCommande, test) {
     segments(commande).some(({ verbe, args }) => verbe === 'git' && args.includes(sousCommande) && test(args));
 }
 
+// Sous-commandes d'installation de npm (alias compris).
+const INSTALLATION_NPM = new Set(['install', 'i', 'in', 'ins', 'inst', 'insta', 'instal', 'isnt', 'isnta', 'isntal', 'isntall', 'add']);
+
+/**
+ * « npm install -g », « npm i --global », « npm install --location=global », y compris
+ * lancé par cmd /c, $env:ComSpec /c ou powershell -Command (npm.cmd accepté).
+ */
+function installationGlobaleNpm(commande) {
+  return segments(commande).some(({ verbe, args }) => {
+    if (!/^npm(\.cmd)?$/.test(verbe)) return false;
+    const installe = args.some((argument) => INSTALLATION_NPM.has(argument));
+    const global = /(^| )(-g|--global(=(true|yes|1))?|--location(=| )global)( |$)/i.test(args.join(' '));
+    return installe && global;
+  });
+}
+
 /** @type {Regle[]} */
 export const REGLES = [
   // --- Destruction ----------------------------------------------------------
@@ -238,6 +254,16 @@ export const REGLES = [
     motif: /\b(npm|pnpm|yarn|bun)\b[^\n;&|]*\bpublish\b|\bdotnet\s+nuget\s+push\b|\bmvn\b[^\n;&|]*\bdeploy\b|\btwine\s+upload\b|\bcargo\s+publish\b|\bgem\s+push\b|\bdocker\s+push\b/i,
     raison: "Publication d'un paquet ou d'une image : l'action est publique et difficile à annuler.",
     conseil: "Laissez l'utilisateur publier lui-même, après relecture de la version.",
+  },
+
+  // --- Environnement de la machine ------------------------------------------
+  {
+    id: 'installation-globale',
+    decision: 'ask',
+    cible: 'commande',
+    motif: installationGlobaleNpm,
+    raison: "Installation globale de paquets npm : « {detail} » modifie toute la machine, hors du projet, et exécute les scripts d'installation du paquet.",
+    conseil: "Installez le paquet dans le projet (npm install, puis npx pour le lancer), ou demandez à l'utilisateur s'il veut vraiment l'installer pour toute la machine.",
   },
 
   // --- Secrets ------------------------------------------------------------------
